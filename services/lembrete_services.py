@@ -21,11 +21,6 @@ def excluir_lembrete(lembrete_id):
     return redirect(url_for('lembretes'))
 
 
-def chamados():
-    return render_template('chamados.html')
-
-
 def registrar(app):
     app.add_url_rule('/lembretes', 'lembretes', lembretes, methods=['GET', 'POST'])
     app.add_url_rule('/lembretes/<int:lembrete_id>/excluir', 'excluir_lembrete', excluir_lembrete, methods=['POST'])
-    app.add_url_rule('/chamados', 'chamados', chamados, methods=['GET', 'POST'])

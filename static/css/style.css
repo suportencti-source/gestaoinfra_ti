@@ -50,7 +50,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .nav-link.active { color: var(--accent-hover); background: var(--surface); border-left-color: var(--accent); font-weight: bold; }
 .nav-icon { display: inline-grid; width: 16px; place-items: center; font-size: 13px; }
 .nav-link > span:nth-child(2) { flex: 1; }
-.nav-soon { color: var(--text-muted); border: 1px solid var(--border-strong); padding: 0 4px; font-size: 8px; font-weight: bold; letter-spacing: .3px; }
 .sidebar-bottom { margin-top: auto; display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--border); background: var(--header); }
 .sidebar-bottom > span:last-child { display: flex; flex-direction: column; line-height: 1.2; }
 .sidebar-bottom strong { font-size: 11px; }
@@ -198,11 +197,6 @@ a.asset-name:hover { color: var(--accent); }
 .icon-button:hover:not(:disabled) { color: var(--red); border-color: #c99; }
 .icon-button:disabled { opacity: .4; cursor: not-allowed; }
 
-/* Placeholder de módulo */
-.feature-placeholder { display: flex; flex-direction: column; align-items: center; padding: 40px 20px; text-align: center; }
-.placeholder-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 14px; border: 1px solid var(--border-strong); background: var(--surface-raised); color: var(--accent); font-size: 22px; }
-.feature-placeholder h2 { margin: 2px 0 8px; font-size: 15px; }
-.feature-placeholder > p { max-width: 520px; margin-bottom: 14px; color: var(--text-muted); font-size: 11px; }
 
 /* Alertas */
 .alert { margin-bottom: 12px; padding: 7px 10px; border: 1px solid var(--border-strong); background: var(--surface); font-size: 11px; }
@@ -239,7 +233,6 @@ a.asset-name:hover { color: var(--accent); }
     .nav-link { min-height: 32px; flex: 0 0 auto; padding: 0 10px; border-left: 0; border-bottom: 3px solid transparent; }
     .nav-link.active { border-bottom-color: var(--accent); }
     .nav-icon { width: auto; }
-    .nav-soon { display: none; }
     .main-area { margin-left: 0; }
     .topbar { padding: 0 12px; }
     .system-indicator { display: none; }

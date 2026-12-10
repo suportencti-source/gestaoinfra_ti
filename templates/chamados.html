@@ -2,12 +2,32 @@
 {% block title %}Chamados | Gestão TI{% endblock %}
 {% block breadcrumb %}Chamados{% endblock %}
 {% block content %}
-<section class="page-heading"><div><div class="eyebrow">ATENDIMENTO</div><h1>Chamados de TI</h1><p class="page-description">Área reservada para registro e acompanhamento de solicitações.</p></div></section>
-<section class="panel feature-placeholder">
-    <div class="placeholder-icon">▤</div>
-    <div class="eyebrow">MÓDULO EM PREPARAÇÃO</div>
-    <h2>O fluxo de chamados ainda não está conectado</h2>
-    <p>Esta tela está em modo informativo para evitar o envio de formulários que não são processados pelo servidor. Quando o módulo for implementado, será possível registrar solicitações, definir prioridades e acompanhar o status.</p>
-    <a href="{{ url_for('index') }}" class="btn btn-secondary">Voltar ao inventário</a>
+<section class="page-heading">
+    <div>
+        <div class="eyebrow">ATENDIMENTO</div>
+        <h1>Chamados de TI</h1>
+        <p class="page-description">{{ linhas|length }} registro(s) na aba "{{ aba_atual or '—' }}". Atualize a página para ver as alterações.</p>
+    </div>
+</section>
+<section class="panel">
+    <div class="filter-bar">
+        <nav class="chips" aria-label="Abas da planilha">
+            {% for aba in abas %}
+            <a href="{{ url_for('chamados', aba=aba) }}" class="chip {% if aba == aba_atual %}active{% endif %}">{{ aba }}</a>
+            {% endfor %}
+        </nav>
+    </div>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead><tr>{% for col in cabecalho %}<th>{{ col }}</th>{% endfor %}</tr></thead>
+            <tbody>
+            {% for linha in linhas %}
+                <tr>{% for celula in linha %}<td>{{ celula }}</td>{% endfor %}</tr>
+            {% else %}
+                <tr><td colspan="{{ cabecalho|length or 1 }}"><div class="empty-state"><strong>Nenhum chamado nesta aba</strong></div></td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </section>
 {% endblock %}

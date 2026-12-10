@@ -26,16 +26,13 @@
                     <span class="nav-icon">◷</span><span>Lembretes</span>
                 </a>
                 <a href="{{ url_for('chamados') }}" class="nav-link {% if request.endpoint == 'chamados' %}active{% endif %}">
-                    <span class="nav-icon">▤</span><span>Chamados</span><span class="nav-soon">EM BREVE</span>
+                    <span class="nav-icon">▤</span><span>Chamados</span>
                 </a>
                 <a href="{{ url_for('ping') }}" class="nav-link {% if request.endpoint in ['ping', 'verificar_ping', 'remover_ping'] %}active{% endif %}">
                     <span class="nav-icon">⌁</span><span>Monitoramento</span>
                 </a>
                 <a href="{{ url_for('setores') }}" class="nav-link {% if request.endpoint in ['setores', 'excluir_setor'] %}active{% endif %}">
                     <span class="nav-icon">▥</span><span>Setores</span>
-                </a>
-                <a href="{{ url_for('planilhas') }}" class="nav-link {% if request.endpoint in ['planilhas', 'planilha_aba'] %}active{% endif %}">
-                    <span class="nav-icon">▤</span><span>Planilhas</span>
                 </a>
             </nav>
             <div class="sidebar-bottom">
