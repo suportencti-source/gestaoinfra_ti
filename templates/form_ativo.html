@@ -1,40 +1,81 @@
 {% extends "base.html" %}
 {% block title %}{{ 'Editar' if ativo else 'Novo' }} ativo | Gestão TI{% endblock %}
-{% block breadcrumb %}{{ 'Editar ativo' if ativo else 'Novo ativo' }}{% endblock %}
 {% block content %}
 
-<section class="page-heading">
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4 pb-3 border-bottom">
     <div>
-        <div class="eyebrow">INVENTÁRIO</div>
-        <h1>{{ 'Editar ativo' if ativo else 'Cadastrar ativo' }}</h1>
-        <p class="page-description">Preencha os dados principais do equipamento.</p>
+        <small class="text-primary fw-bold text-uppercase">Inventário</small>
+        <h1 class="h3 mb-1">{{ 'Editar ativo' if ativo else 'Cadastrar ativo' }}</h1>
+        <p class="text-body-secondary mb-0">Preencha os dados principais do equipamento.</p>
     </div>
-    <a href="{{ url_for('index') }}" class="btn btn-ghost">← Voltar ao inventário</a>
-</section>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">← Voltar ao inventário</a>
+</div>
 
 {% if erro %}
-    <div class="alert alert-error">{{ erro }}</div>
+    <div class="alert alert-danger" role="alert">{{ erro }}</div>
 {% endif %}
-<section class="panel form-panel">
-    <div class="panel-header"><div>
-        <h2>Informações do equipamento</h2>
-        <p>Os campos marcados com * são obrigatórios.</p>
+
+<div class="card shadow-sm" style="max-width: 800px;">
+    <div class="card-header bg-body py-3">
+        <h2 class="h6 mb-1">Informações do equipamento</h2>
+        <small class="text-body-secondary">Os campos marcados com * são obrigatórios.</small>
     </div>
-</div>
-    <form method="POST" class="form form-grid">
-        <label class="field field-full"><span>Nome do equipamento <b>*</b></span><input type="text" name="nome" value="{{ dados.get('nome') or '' }}" placeholder="Ex.: PC Secretaria 01" required maxlength="150"></label>
-        <label class="field"><span>Tipo <b>*</b></span><select name="tipo" required><option value="">Selecione um tipo</option>{% for tipo in tipos %}<option value="{{ tipo }}" {% if dados.get('tipo') == tipo %}selected{% endif %}>{{ tipo }}</option>{% endfor %}</select></label>
-        <label class="field"><span>Setor <b>*</b></span>
-            <select name="setor_id" required>
-                <option value="">{{ 'Selecione um setor' if setores else 'Nenhum setor cadastrado' }}</option>
-                {% for setor in setores %}<option value="{{ setor.id }}" {% if dados.get('setor_id')|string == setor.id|string %}selected{% endif %}>{{ setor.nome }}</option>{% endfor %}
-            </select>
-            {% if not setores %}<small><a href="{{ url_for('setores') }}" style="color: var(--accent)">Cadastre um setor primeiro →</a></small>{% endif %}
-        </label>
-        <label class="field"><span>Status</span><select name="status">{% for s in status_opcoes %}<option value="{{ s }}" {% if (dados.get('status') or 'Ativo') == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>
-        <label class="field"><span>Número de patrimônio</span><input type="text" name="patrimonio" value="{{ dados.get('patrimonio') or '' }}" placeholder="Ex.: NC-PC001"></label>
-        <label class="field field-full"><span>Localização</span><input type="text" name="localizacao" value="{{ dados.get('localizacao') or '' }}" placeholder="Ex.: Sala 03"></label>
-        <div class="form-actions field-full"><button type="submit" class="btn btn-primary">Salvar ativo</button><a href="{{ url_for('index') }}" class="btn btn-ghost">Cancelar</a></div>
+
+    <form method="POST" class="card-body">
+        <div class="row g-3">
+            <div class="col-12">
+                <label for="nome" class="form-label fw-semibold small">Nome do equipamento <span class="text-danger">*</span></label>
+                <input type="text" id="nome" name="nome" class="form-control" value="{{ dados.get('nome') or '' }}" placeholder="Ex.: PC Secretaria 01" required maxlength="150">
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label for="tipo" class="form-label fw-semibold small">Tipo <span class="text-danger">*</span></label>
+                <select id="tipo" name="tipo" class="form-select" required>
+                    <option value="">Selecione um tipo</option>
+                    {% for tipo in tipos %}
+                    <option value="{{ tipo }}" {% if dados.get('tipo') == tipo %}selected{% endif %}>{{ tipo }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label for="setor_id" class="form-label fw-semibold small">Setor <span class="text-danger">*</span></label>
+                <select id="setor_id" name="setor_id" class="form-select" required>
+                    <option value="">{{ 'Selecione um setor' if setores else 'Nenhum setor cadastrado' }}</option>
+                    {% for setor in setores %}
+                    <option value="{{ setor.id }}" {% if dados.get('setor_id')|string == setor.id|string %}selected{% endif %}>{{ setor.nome }}</option>
+                    {% endfor %}
+                </select>
+                {% if not setores %}
+                <div class="form-text"><a href="{{ url_for('setores') }}">Cadastre um setor primeiro →</a></div>
+                {% endif %}
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label for="status" class="form-label fw-semibold small">Status</label>
+                <select id="status" name="status" class="form-select">
+                    {% for s in status_opcoes %}
+                    <option value="{{ s }}" {% if (dados.get('status') or 'Ativo') == s %}selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label for="patrimonio" class="form-label fw-semibold small">Número de patrimônio</label>
+                <input type="text" id="patrimonio" name="patrimonio" class="form-control" value="{{ dados.get('patrimonio') or '' }}" placeholder="Ex.: NC-PC001">
+            </div>
+
+            <div class="col-12">
+                <label for="localizacao" class="form-label fw-semibold small">Localização</label>
+                <input type="text" id="localizacao" name="localizacao" class="form-control" value="{{ dados.get('localizacao') or '' }}" placeholder="Ex.: Sala 03">
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 mt-4 pt-3 border-top">
+            <button type="submit" class="btn btn-primary">Salvar ativo</button>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
     </form>
-</section>
+</div>
+
 {% endblock %}

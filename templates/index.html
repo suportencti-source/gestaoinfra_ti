@@ -1,44 +1,84 @@
 {% extends "base.html" %}
 {% block title %}Inventário | Gestão TI{% endblock %}
-{% block breadcrumb %}Inventário de ativos{% endblock %}
 {% block content %}
-<section class="page-heading">
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4 pb-3 border-bottom">
     <div>
-        <div class="eyebrow">ATIVOS E EQUIPAMENTOS</div>
-        <h1>Inventário de TI</h1>
-        <p class="page-description">Consulte e mantenha os equipamentos da infraestrutura organizados.</p>
+        <small class="text-primary fw-bold text-uppercase">Ativos e equipamentos</small>
+        <h1 class="h3 mb-1">Inventário de TI</h1>
+        <p class="text-body-secondary mb-0">Consulte e mantenha os equipamentos da infraestrutura organizados.</p>
     </div>
-    <a href="{{ url_for('novo_ativo') }}" class="btn btn-primary"><span class="btn-symbol">＋</span> Novo ativo</a>
-</section>
+    <a href="{{ url_for('novo_ativo') }}" class="btn btn-primary">＋ Novo ativo</a>
+</div>
 
-<section class="stats-grid">
-    <article class="stat-card"><div class="stat-icon icon-violet">▦</div><div><span class="stat-label">Ativos cadastrados</span><strong class="stat-value">{{ total_geral }}</strong></div></article>
-    <article class="stat-card"><div class="stat-icon icon-green">✓</div><div><span class="stat-label">Em operação</span><strong class="stat-value">{{ total_ativos }}</strong></div></article>
-    <article class="stat-card"><div class="stat-icon icon-amber">⚙</div><div><span class="stat-label">Em manutenção</span><strong class="stat-value">{{ total_manutencao }}</strong></div></article>
-</section>
+<div class="row g-3 mb-4">
+    <div class="col-12 col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body d-flex align-items-center gap-3">
+                <span class="badge text-bg-primary fs-5 p-2">▦</span>
+                <div>
+                    <div class="small text-body-secondary">Ativos cadastrados</div>
+                    <div class="fs-4 fw-bold">{{ total_geral }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body d-flex align-items-center gap-3">
+                <span class="badge text-bg-success fs-5 p-2">✓</span>
+                <div>
+                    <div class="small text-body-secondary">Em operação</div>
+                    <div class="fs-4 fw-bold">{{ total_ativos }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body d-flex align-items-center gap-3">
+                <span class="badge text-bg-warning fs-5 p-2">⚙</span>
+                <div>
+                    <div class="small text-body-secondary">Em manutenção</div>
+                    <div class="fs-4 fw-bold">{{ total_manutencao }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
-<section class="panel">
-    <div class="panel-header">
-        <div><h2>Equipamentos cadastrados</h2><p>Lista completa dos ativos registrados no sistema.</p></div>
-        <form method="GET" action="{{ url_for('index') }}" class="search-box" role="search">
-            <span aria-hidden="true">⌕</span>
-            <input type="search" name="q" value="{{ q }}" placeholder="Buscar por nome, patrimônio..." aria-label="Buscar ativos">
+<div class="card shadow-sm">
+    <div class="card-header bg-body d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+        <div>
+            <h2 class="h6 mb-0">Equipamentos cadastrados</h2>
+            <small class="text-body-secondary">Lista completa dos ativos registrados no sistema.</small>
+        </div>
+        <form method="GET" action="{{ url_for('index') }}" role="search" class="input-group input-group-sm" style="max-width: 280px;">
+            <span class="input-group-text" aria-hidden="true">⌕</span>
+            <input type="search" class="form-control" name="q" value="{{ q }}" placeholder="Buscar por nome, patrimônio..." aria-label="Buscar ativos">
             {% if tipo_filtro %}<input type="hidden" name="tipo" value="{{ tipo_filtro }}">{% endif %}
             {% if setor_filtro %}<input type="hidden" name="setor_id" value="{{ setor_filtro }}">{% endif %}
         </form>
     </div>
 
-    <div class="filter-bar">
-        <nav class="chips" aria-label="Filtrar por tipo">
-            <a href="{{ url_for('index', q=q, setor_id=setor_filtro) }}" class="chip {% if not tipo_filtro %}active{% endif %}">Todos</a>
-            {% for t in tipos %}
-            <a href="{{ url_for('index', q=q, tipo=t, setor_id=setor_filtro) }}" class="chip {% if tipo_filtro == t %}active{% endif %}">{{ t }}</a>
-            {% endfor %}
+    <div class="card-body border-bottom bg-body-tertiary d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <nav aria-label="Filtrar por tipo">
+            <ul class="nav nav-pills nav-pills-sm flex-wrap gap-1">
+                <li class="nav-item">
+                    <a href="{{ url_for('index', q=q, setor_id=setor_filtro) }}" class="nav-link py-1 px-2 small {% if not tipo_filtro %}active{% endif %}">Todos</a>
+                </li>
+                {% for t in tipos %}
+                <li class="nav-item">
+                    <a href="{{ url_for('index', q=q, tipo=t, setor_id=setor_filtro) }}" class="nav-link py-1 px-2 small {% if tipo_filtro == t %}active{% endif %}">{{ t }}</a>
+                </li>
+                {% endfor %}
+            </ul>
         </nav>
-        <form method="GET" action="{{ url_for('index') }}" class="filter-select">
+
+        <form method="GET" action="{{ url_for('index') }}">
             {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
             {% if tipo_filtro %}<input type="hidden" name="tipo" value="{{ tipo_filtro }}">{% endif %}
-            <select name="setor_id" aria-label="Filtrar por setor" onchange="this.form.submit()">
+            <select name="setor_id" class="form-select form-select-sm" aria-label="Filtrar por setor" onchange="this.form.submit()" style="min-width: 180px;">
                 <option value="">Todos os setores</option>
                 {% for setor in setores %}
                 <option value="{{ setor.id }}" {% if setor_filtro == setor.id %}selected{% endif %}>{{ setor.nome }}</option>
@@ -47,38 +87,66 @@
         </form>
     </div>
 
-    <div class="table-wrap">
-        <table class="data-table" id="ativosTable">
-            <thead><tr><th>ID</th><th>Nome / hostname</th><th>Tipo</th><th>Patrimônio</th><th>Localização</th><th>Status</th><th class="actions-heading">Ações</th></tr></thead>
+    <div class="table-responsive">
+        <table class="table table-hover table-striped align-middle mb-0" id="ativosTable">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Nome / hostname</th>
+                    <th scope="col">Tipo</th>
+                    <th scope="col">Patrimônio</th>
+                    <th scope="col">Localização</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="text-end">Ações</th>
+                </tr>
+            </thead>
             <tbody>
             {% for ativo in ativos %}
                 <tr>
-                    <td class="muted-cell">#{{ ativo.id }}</td>
-                    <td><a class="asset-name" href="{{ url_for('detalhe_ativo', ativo_id=ativo.id) }}">{{ ativo.nome }}</a></td>
-                    <td><span class="type-label">{{ ativo.tipo }}</span></td>
-                    <td class="muted-cell">{{ ativo.patrimonio or '—' }}</td>
+                    <td class="text-body-secondary font-monospace small">#{{ ativo.id }}</td>
+                    <td><a class="fw-semibold text-decoration-none" href="{{ url_for('detalhe_ativo', ativo_id=ativo.id) }}">{{ ativo.nome }}</a></td>
+                    <td><span class="badge text-bg-light border">{{ ativo.tipo }}</span></td>
+                    <td class="text-body-secondary font-monospace small">{{ ativo.patrimonio or '—' }}</td>
                     <td>{{ ativo.localizacao or '—' }}</td>
-                    <td><span class="status-badge {% if ativo.status == 'Ativo' %}status-active{% elif ativo.status == 'Em manutenção' %}status-maintenance{% elif ativo.status == 'Inativo' %}status-inactive{% else %}status-discarded{% endif %}"><span></span>{{ ativo.status }}</span></td>
-                    <td class="actions-cell"><a href="{{ url_for('detalhe_ativo', ativo_id=ativo.id) }}" class="btn btn-small btn-ghost" aria-label="Ver detalhes de {{ ativo.nome }}">Ver detalhes <span>↗</span></a></td>
+                    <td>
+                        <span class="badge rounded-pill {% if ativo.status == 'Ativo' %}text-bg-success{% elif ativo.status == 'Em manutenção' %}text-bg-warning{% elif ativo.status == 'Inativo' %}text-bg-secondary{% else %}text-bg-danger{% endif %}">{{ ativo.status }}</span>
+                    </td>
+                    <td class="text-end">
+                        <a href="{{ url_for('detalhe_ativo', ativo_id=ativo.id) }}" class="btn btn-sm btn-outline-secondary" aria-label="Ver detalhes de {{ ativo.nome }}">Ver detalhes ↗</a>
+                    </td>
                 </tr>
             {% else %}
-                <tr><td colspan="7"><div class="empty-state"><span class="empty-icon">▦</span><strong>Nenhum ativo encontrado</strong><p>Ajuste os filtros ou cadastre um novo equipamento.</p><a href="{{ url_for('novo_ativo') }}" class="btn btn-primary">Cadastrar ativo</a></div></td></tr>
+                <tr>
+                    <td colspan="7" class="text-center py-5">
+                        <div class="fw-semibold mb-1">Nenhum ativo encontrado</div>
+                        <p class="text-body-secondary small mb-3">Ajuste os filtros ou cadastre um novo equipamento.</p>
+                        <a href="{{ url_for('novo_ativo') }}" class="btn btn-primary btn-sm">Cadastrar ativo</a>
+                    </td>
+                </tr>
             {% endfor %}
             </tbody>
         </table>
     </div>
 
-    <div class="panel-footer">
-        <span>{{ paginacao.total }} ativo(s) encontrado(s)</span>
-        <nav class="pagination" aria-label="Paginação">
-            {% if paginacao.has_prev %}
-                <a class="btn btn-small btn-ghost" href="{{ url_for('index', page=paginacao.prev_num, q=q, tipo=tipo_filtro, setor_id=setor_filtro) }}">‹ Anterior</a>
-            {% endif %}
-            <span>Página {{ paginacao.page or 1 }} de {{ paginacao.pages or 1 }}</span>
-            {% if paginacao.has_next %}
-                <a class="btn btn-small btn-ghost" href="{{ url_for('index', page=paginacao.next_num, q=q, tipo=tipo_filtro, setor_id=setor_filtro) }}">Próxima ›</a>
-            {% endif %}
-        </nav>
+        <div class="card-footer bg-body d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+            <span>{{ paginacao.total }} ativo(s) encontrado(s)</span>
+            <nav aria-label="Paginação">
+                <ul class="pagination pagination-sm mb-0 align-items-center">
+                    {% if paginacao.has_prev %}
+                    <li class="page-item">
+                        <a class="page-link" href="{{ url_for('index', page=paginacao.prev_num, q=q, tipo=tipo_filtro, setor_id=setor_filtro) }}">‹ Anterior</a>
+                    </li>
+                    {% endif %}
+                    <li class="page-item disabled">
+                        <span class="page-link">Página {{ paginacao.page or 1 }} de {{ paginacao.pages or 1 }}</span>
+                    </li>
+                    {% if paginacao.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="{{ url_for('index', page=paginacao.next_num, q=q, tipo=tipo_filtro, setor_id=setor_filtro) }}">Próxima ›</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
     </div>
-</section>
-{% endblock %}
+    {% endblock %}
