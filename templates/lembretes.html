@@ -15,7 +15,17 @@
         <div class="panel-header"><div><h2>Seus lembretes</h2><p>{{ lembretes|length }} registro(s)</p></div></div>
         <ul class="item-list reminder-list">
         {% for lembrete in lembretes %}
-            <li><div class="item-list-copy"><p>{{ lembrete.texto }}</p><span class="item-meta">Criado em {{ lembrete.criado_em.strftime('%d/%m/%Y às %H:%M') }}</span></div><form method="POST" action="{{ url_for('excluir_lembrete', lembrete_id=lembrete.id) }}" class="inline-form" onsubmit="return confirm('Excluir este lembrete?');"><button type="submit" class="icon-button" aria-label="Excluir lembrete">×</button></form></li>
+            <li>
+                <div class="item-list-copy">
+                    <p>{{ lembrete.texto }}</p>
+                    <span class="item-meta">Criado em {{ lembrete.criado_em.strftime('%d/%m/%Y às %H:%M') }}</span>
+                </div>
+                <form method="POST" action="{{ url_for('excluir_lembrete', lembrete_id=lembrete.id) }}" class="inline-form" onsubmit="return confirm('Excluir este lembrete?');">
+                    <button type="submit" class="icon-button" aria-label="Excluir lembrete">×</button>
+                </form>
+            </li>
+
+
         {% else %}<li class="empty-state compact"><span class="empty-icon">◷</span><strong>Nenhum lembrete ainda</strong><p>Os lembretes adicionados aparecerão aqui.</p></li>{% endfor %}
         </ul>
     </section>

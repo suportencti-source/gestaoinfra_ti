@@ -1,8 +1,13 @@
 """Ponto de entrada: só configura o Flask e registra os serviços."""
 import os
+
+from dotenv import load_dotenv
 from flask import Flask
+
 from database.models import db
 from services import ativo_services, setor_services, lembrete_services, ping_services, planilha_services
+
+load_dotenv()
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
@@ -28,6 +33,6 @@ app = create_app()
 
 if __name__ == '__main__':
     app.run(
-        debug=os.environ.get('FLASK_DEBUG') == '0',
+        debug=os.environ.get('FLASK_DEBUG') == '1',
         host=os.environ.get('HOST', '127.0.0.1'),
     )

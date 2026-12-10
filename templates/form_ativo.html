@@ -2,13 +2,25 @@
 {% block title %}{{ 'Editar' if ativo else 'Novo' }} ativo | Gestão TI{% endblock %}
 {% block breadcrumb %}{{ 'Editar ativo' if ativo else 'Novo ativo' }}{% endblock %}
 {% block content %}
+
 <section class="page-heading">
-    <div><div class="eyebrow">INVENTÁRIO</div><h1>{{ 'Editar ativo' if ativo else 'Cadastrar ativo' }}</h1><p class="page-description">Preencha os dados principais do equipamento.</p></div>
+    <div>
+        <div class="eyebrow">INVENTÁRIO</div>
+        <h1>{{ 'Editar ativo' if ativo else 'Cadastrar ativo' }}</h1>
+        <p class="page-description">Preencha os dados principais do equipamento.</p>
+    </div>
     <a href="{{ url_for('index') }}" class="btn btn-ghost">← Voltar ao inventário</a>
 </section>
-{% if erro %}<div class="alert alert-error">{{ erro }}</div>{% endif %}
+
+{% if erro %}
+    <div class="alert alert-error">{{ erro }}</div>
+{% endif %}
 <section class="panel form-panel">
-    <div class="panel-header"><div><h2>Informações do equipamento</h2><p>Os campos marcados com * são obrigatórios.</p></div></div>
+    <div class="panel-header"><div>
+        <h2>Informações do equipamento</h2>
+        <p>Os campos marcados com * são obrigatórios.</p>
+    </div>
+</div>
     <form method="POST" class="form form-grid">
         <label class="field field-full"><span>Nome do equipamento <b>*</b></span><input type="text" name="nome" value="{{ dados.get('nome') or '' }}" placeholder="Ex.: PC Secretaria 01" required maxlength="150"></label>
         <label class="field"><span>Tipo <b>*</b></span><select name="tipo" required><option value="">Selecione um tipo</option>{% for tipo in tipos %}<option value="{{ tipo }}" {% if dados.get('tipo') == tipo %}selected{% endif %}>{{ tipo }}</option>{% endfor %}</select></label>
