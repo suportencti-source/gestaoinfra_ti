@@ -1,33 +1,56 @@
 {% extends "base.html" %}
 {% block title %}Lembretes | Gestão TI{% endblock %}
-{% block breadcrumb %}Lembretes{% endblock %}
 {% block content %}
-<section class="page-heading"><div><div class="eyebrow">ORGANIZAÇÃO</div><h1>Lembretes</h1><p class="page-description">Registre tarefas e pontos de atenção da rotina de TI.</p></div></section>
-<div class="content-columns">
-    <section class="panel">
-        <div class="panel-header"><div><h2>Novo lembrete</h2><p>Registre uma tarefa ou informação importante.</p></div></div>
-        <form method="POST" class="form reminder-form">
-            <label class="field"><span>Descrição do lembrete</span><textarea name="texto" rows="5" placeholder="Ex.: Verificar os pontos de rede da sala 03..." required></textarea></label>
-            <button type="submit" class="btn btn-primary">＋ Adicionar lembrete</button>
-        </form>
-    </section>
-    <section class="panel">
-        <div class="panel-header"><div><h2>Seus lembretes</h2><p>{{ lembretes|length }} registro(s)</p></div></div>
-        <ul class="item-list reminder-list">
-        {% for lembrete in lembretes %}
-            <li>
-                <div class="item-list-copy">
-                    <p>{{ lembrete.texto }}</p>
-                    <span class="item-meta">Criado em {{ lembrete.criado_em.strftime('%d/%m/%Y às %H:%M') }}</span>
-                </div>
-                <form method="POST" action="{{ url_for('excluir_lembrete', lembrete_id=lembrete.id) }}" class="inline-form" onsubmit="return confirm('Excluir este lembrete?');">
-                    <button type="submit" class="icon-button" aria-label="Excluir lembrete">×</button>
-                </form>
-            </li>
 
-
-        {% else %}<li class="empty-state compact"><span class="empty-icon">◷</span><strong>Nenhum lembrete ainda</strong><p>Os lembretes adicionados aparecerão aqui.</p></li>{% endfor %}
-        </ul>
-    </section>
+<div class="mb-4 pb-3 border-bottom">
+    <small class="text-primary fw-bold text-uppercase">Organização</small>
+    <h1 class="h3 mb-1">Lembretes</h1>
+    <p class="text-body-secondary mb-0">Registre tarefas e pontos de atenção da rotina de TI.</p>
 </div>
+
+<div class="row g-3">
+    <div class="col-12 col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-body py-3">
+                <h2 class="h6 mb-1">Novo lembrete</h2>
+                <small class="text-body-secondary">Registre uma tarefa ou informação importante.</small>
+            </div>
+            <form method="POST" class="card-body">
+                <label for="texto" class="form-label fw-semibold small">Descrição do lembrete</label>
+                <textarea id="texto" name="texto" class="form-control mb-3" rows="5" placeholder="Ex.: Verificar os pontos de rede da sala 03..." required></textarea>
+                <button type="submit" class="btn btn-primary">＋ Adicionar lembrete</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-body py-3 d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="h6 mb-1">Seus lembretes</h2>
+                    <small class="text-body-secondary">{{ lembretes|length }} registro(s)</small>
+                </div>
+            </div>
+            <ul class="list-group list-group-flush">
+            {% for lembrete in lembretes %}
+                <li class="list-group-item d-flex justify-content-between align-items-start gap-3">
+                    <div class="flex-grow-1" style="min-width: 0;">
+                        <p class="mb-1" style="white-space: pre-wrap; overflow-wrap: anywhere;">{{ lembrete.texto }}</p>
+                        <small class="text-body-secondary">Criado em {{ lembrete.criado_em.strftime('%d/%m/%Y às %H:%M') }}</small>
+                    </div>
+                    <form method="POST" action="{{ url_for('excluir_lembrete', lembrete_id=lembrete.id) }}" onsubmit="return confirm('Excluir este lembrete?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Excluir lembrete">×</button>
+                    </form>
+                </li>
+            {% else %}
+                <li class="list-group-item text-center py-5">
+                    <div class="fw-semibold mb-1">Nenhum lembrete ainda</div>
+                    <p class="small text-body-secondary mb-0">Os lembretes adicionados aparecerão aqui.</p>
+                </li>
+            {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+
 {% endblock %}

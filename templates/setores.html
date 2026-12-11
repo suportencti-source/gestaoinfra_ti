@@ -1,25 +1,59 @@
 {% extends "base.html" %}
 {% block title %}Setores | Gestão TI{% endblock %}
-{% block breadcrumb %}Setores{% endblock %}
 {% block content %}
-<section class="page-heading"><div><div class="eyebrow">ORGANIZAÇÃO</div><h1>Setores</h1><p class="page-description">Cadastre os setores aos quais os ativos pertencem.</p></div></section>
-{% if erro %}<div class="alert alert-error">{{ erro }}</div>{% endif %}
-<div class="content-columns">
-    <section class="panel">
-        <div class="panel-header"><div><h2>Novo setor</h2><p>Informe o nome do setor.</p></div></div>
-        <form method="POST" class="form reminder-form">
-            <label class="field"><span>Nome do setor</span><input type="text" name="nome" value="{{ nome }}" required maxlength="100" placeholder="Ex.: Secretaria"></label>
-            <button type="submit" class="btn btn-primary">＋ Adicionar setor</button>
-        </form>
-    </section>
-    <section class="panel">
-        <div class="panel-header"><div><h2>Setores cadastrados</h2><p>{{ setores|length }} setor(es)</p></div></div>
-        <ul class="item-list reminder-list">
-        {% for setor, total in setores %}
-            <li><div class="item-list-copy"><strong>{{ setor.nome }}</strong><span class="item-meta">{{ total }} ativo(s)</span></div>
-            <form method="POST" action="{{ url_for('excluir_setor', setor_id=setor.id) }}" class="inline-form" onsubmit="return confirm('Excluir este setor?');"><button type="submit" class="icon-button" aria-label="Excluir setor" {% if total %}disabled title="Possui ativos vinculados"{% endif %}>×</button></form></li>
-        {% else %}<li class="empty-state compact"><span class="empty-icon">▦</span><strong>Nenhum setor ainda</strong><p>Cadastre um setor para poder criar ativos.</p></li>{% endfor %}
-        </ul>
-    </section>
+
+<div class="mb-4 pb-3 border-bottom">
+    <small class="text-primary fw-bold text-uppercase">Organização</small>
+    <h1 class="h3 mb-1">Setores</h1>
+    <p class="text-body-secondary mb-0">Cadastre os setores aos quais os ativos pertencem.</p>
 </div>
+
+{% if erro %}
+    <div class="alert alert-danger" role="alert">{{ erro }}</div>
+{% endif %}
+
+<div class="row g-3">
+    <div class="col-12 col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-body py-3">
+                <h2 class="h6 mb-1">Novo setor</h2>
+                <small class="text-body-secondary">Informe o nome do setor.</small>
+            </div>
+            <form method="POST" class="card-body">
+                <label for="nome" class="form-label fw-semibold small">Nome do setor</label>
+                <input type="text" id="nome" name="nome" class="form-control mb-3" value="{{ nome }}" required maxlength="100" placeholder="Ex.: Secretaria">
+                <button type="submit" class="btn btn-primary">＋ Adicionar setor</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-body py-3">
+                <h2 class="h6 mb-1">Setores cadastrados</h2>
+                <small class="text-body-secondary">{{ setores|length }} setor(es)</small>
+            </div>
+            <ul class="list-group list-group-flush">
+            {% for setor, total in setores %}
+                <li class="list-group-item d-flex justify-content-between align-items-center gap-3">
+                    <div>
+                        <div class="fw-semibold">{{ setor.nome }}</div>
+                        <small class="text-body-secondary">{{ total }} ativo(s)</small>
+                    </div>
+                    <form method="POST" action="{{ url_for('excluir_setor', setor_id=setor.id) }}" onsubmit="return confirm('Excluir este setor?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Excluir setor"
+                            {% if total %}disabled title="Possui ativos vinculados"{% endif %}>×</button>
+                    </form>
+                </li>
+            {% else %}
+                <li class="list-group-item text-center py-5">
+                    <div class="fw-semibold mb-1">Nenhum setor ainda</div>
+                    <p class="small text-body-secondary mb-0">Cadastre um setor para poder criar ativos.</p>
+                </li>
+            {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+
 {% endblock %}

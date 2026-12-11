@@ -1,77 +1,135 @@
 {% extends "base.html" %}
 {% block title %}Monitoramento | Gestão TI{% endblock %}
-{% block breadcrumb %}Monitoramento de rede{% endblock %}
 {% block content %}
-<section class="page-heading">
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4 pb-3 border-bottom">
     <div>
-        <div class="eyebrow">REDE E CONECTIVIDADE</div>
-        <h1>Monitoramento de ping</h1>
-        <p class="page-description">Cadastre hosts e verifique a conectividade sob demanda.</p>
+        <small class="text-primary fw-bold text-uppercase">Rede e conectividade</small>
+        <h1 class="h3 mb-1">Monitoramento de ping</h1>
+        <p class="text-body-secondary mb-0">Cadastre hosts e verifique a conectividade sob demanda.</p>
     </div>
-    <button type="button" class="btn btn-secondary" id="btn-todos">↻ Verificar todos</button>
-</section>
-
-{% if erro %}<div class="alert alert-error">{{ erro }}</div>{% endif %}
-
-<div class="content-columns ping-layout">
-    <section class="panel">
-        <div class="panel-header"><div><h2>Adicionar host</h2><p>Informe um nome e um endereço IP.</p></div></div>
-        <form method="POST" class="form reminder-form ping-form">
-            <label class="field"><span>Nome do host</span><input type="text" name="nome" required maxlength="150" value="{{ nome }}" placeholder="Ex.: PC Secretaria ou SRV Arquivos"></label>
-            <label class="field"><span>Tipo</span><select name="tipo" required>{% for t in tipos %}<option value="{{ t }}" {% if tipo == t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
-            <label class="field"><span>Endereço IP</span><input type="text" name="ip" required value="{{ ip }}" placeholder="Ex.: 192.168.0.10"></label>
-            <button type="submit" class="btn btn-primary">＋ Adicionar host</button>
-        </form>
-        <div class="helper-note">A verificação é executada somente quando você solicita.</div>
-    </section>
-    <section class="panel">
-        <div class="panel-header"><div><h2>Hosts cadastrados</h2><p>{{ hosts|length }} host(s) monitorado(s)</p></div></div>
-        <div class="table-wrap">
-            <table class="data-table ping-table">
-                <thead><tr><th>Host</th><th>Tipo</th><th>Endereço IP</th><th>Status</th><th>Ações</th></tr></thead>
-                <tbody>
-                    {% for h in hosts %}
-                    <tr data-url="{{ url_for('verificar_ping', host_id=h.id) }}">
-                        <td><strong class="asset-name">{{ h.nome }}</strong></td>
-                        <td><span class="type-label">{{ h.tipo }}</span></td>
-                        <td><code>{{ h.ip }}</code></td>
-                        <td><span class="ping-status ping-na">Não verificado</span></td>
-                        <td><div class="table-actions"><button type="button" class="btn btn-small btn-ghost btn-verificar">Verificar</button><form method="POST" action="{{ url_for('remover_ping', host_id=h.id) }}" class="inline-form form-remover" data-nome="{{ h.nome }}"><button type="submit" class="btn btn-small btn-danger-ghost">Remover</button></form></div></td>
-                    </tr>
-                    {% else %}
-                    <tr><td colspan="5"><div class="empty-state compact"><span class="empty-icon">⌁</span><strong>Nenhum host cadastrado</strong><p>Adicione um PC ou servidor para iniciar as verificações.</p></div></td></tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-        
-    </section>
+    <button type="button" class="btn btn-outline-secondary" id="btn-todos">↻ Verificar todos</button>
 </div>
+
+{% if erro %}
+    <div class="alert alert-danger" role="alert">{{ erro }}</div>
+{% endif %}
+
+<div class="row g-3">
+    <div class="col-12 col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-body py-3">
+                <h2 class="h6 mb-1">Adicionar host</h2>
+                <small class="text-body-secondary">Informe um nome e um endereço IP.</small>
+            </div>
+            <form method="POST" class="card-body">
+                <div class="mb-3">
+                    <label for="nome" class="form-label fw-semibold small">Nome do host</label>
+                    <input type="text" id="nome" name="nome" class="form-control" required maxlength="150" value="{{ nome }}" placeholder="Ex.: PC Secretaria ou SRV Arquivos">
+                </div>
+                <div class="mb-3">
+                    <label for="tipo" class="form-label fw-semibold small">Tipo</label>
+                    <select id="tipo" name="tipo" class="form-select" required>
+                        {% for t in tipos %}
+                        <option value="{{ t }}" {% if tipo == t %}selected{% endif %}>{{ t }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="ip" class="form-label fw-semibold small">Endereço IP</label>
+                    <input type="text" id="ip" name="ip" class="form-control" required value="{{ ip }}" placeholder="Ex.: 192.168.0.10">
+                </div>
+                <button type="submit" class="btn btn-primary">＋ Adicionar host</button>
+            </form>
+            <div class="card-footer bg-body-tertiary small text-body-secondary">
+                A verificação é executada somente quando você solicita.
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-body py-3">
+                <h2 class="h6 mb-1">Hosts cadastrados</h2>
+                <small class="text-body-secondary">{{ hosts|length }} host(s) monitorado(s)</small>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Host</th>
+                            <th scope="col">Tipo</th>
+                            <th scope="col">Endereço IP</th>
+                            <th scope="col">Status</th>
+                            <th scope="col" class="text-end">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for h in hosts %}
+                        <tr data-url="{{ url_for('verificar_ping', host_id=h.id) }}">
+                            <td class="fw-semibold">{{ h.nome }}</td>
+                            <td><span class="badge text-bg-light border">{{ h.tipo }}</span></td>
+                            <td><code>{{ h.ip }}</code></td>
+                            <td><span class="badge rounded-pill text-bg-light border text-body-secondary ping-status">Não verificado</span></td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-1">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary btn-verificar">Verificar</button>
+                                    <form method="POST" action="{{ url_for('remover_ping', host_id=h.id) }}" class="d-inline form-remover" data-nome="{{ h.nome }}">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Remover</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <div class="fw-semibold mb-1">Nenhum host cadastrado</div>
+                                <p class="small text-body-secondary mb-0">Adicione um PC ou servidor para iniciar as verificações.</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
 {% endblock %}
 {% block scripts %}
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    async function verificar(tr) {
+    // Classes do Bootstrap para cada estado do badge de status
+    const ESTADOS = {
+        UP: 'badge rounded-pill text-bg-success',
+        DOWN: 'badge rounded-pill text-bg-danger',
+        NA: 'badge rounded-pill text-bg-light border text-body-secondary',
+    };
 
+    function definirStatus(badge, texto, estado) {
+        badge.textContent = texto;
+        badge.className = 'ping-status ' + ESTADOS[estado];
+    }
+
+    async function verificar(tr) {
         const badge = tr.querySelector('.ping-status');
         const btn = tr.querySelector('.btn-verificar');
-    
+
         btn.disabled = true;
-    
-        badge.className = 'ping-status ping-na';
-        badge.textContent = 'Verificando…';
-        
+        definirStatus(badge, 'Verificando…', 'NA');
+
         try {
             const response = await fetch(tr.dataset.url, { method: 'POST', headers: { 'X-Requested-With': 'XMLHttpRequest' } });
             if (!response.ok) throw new Error('HTTP ' + response.status);
             const data = await response.json();
-            badge.textContent = data.status || 'Indisponível';
-            badge.className = 'ping-status ' + (data.status === 'UP' ? 'ping-up' : 'ping-down');
+            definirStatus(badge, data.status || 'Indisponível', data.status === 'UP' ? 'UP' : 'DOWN');
         } catch (error) {
-            badge.textContent = 'Erro na consulta';
-            badge.className = 'ping-status ping-na';
-        } finally { btn.disabled = false; }
+            definirStatus(badge, 'Erro na consulta', 'NA');
+        } finally {
+            btn.disabled = false;
+        }
     }
+
     document.querySelectorAll('tr[data-url]').forEach(function (tr) {
         tr.querySelector('.btn-verificar').addEventListener('click', function () { verificar(tr); });
     });
